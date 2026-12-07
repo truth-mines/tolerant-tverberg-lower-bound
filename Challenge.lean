@@ -44,18 +44,23 @@ built from the planar base `N(2, k, t) ≥ k(t + 3)` and inductive hyperplane-an
   finiteness of the `ENat` infimum. Under `2 ≤ dim`, `3 ≤ parts`, `1 ≤ tol`, no `ℕ` subtraction in
   `parts * (tol + dim + 1) - (dim - 1)` or `parts * (tol + dim + 1) - (dim - 2)` truncates.
 - *Distinct point sets vs. strict general position*: Lean formalizes finite sets of distinct points
-  `Finset (Fin dim → ℝ)`, matching the standard definition of `N(d, k, t)`. Strict general-position
-  witnesses (perturbation-stable via strict Farkas certificates) are verified in a separate
-  exact-integer companion script and are not formalized in Lean here.
-- *Literature positioning*: This bound strictly improves Soberón (2015, `arXiv:1204.1202`),
-  Bereg–Haghpanah (2020, `arXiv:2002.09660`) for every `k ≥ 3, t ≥ 1` in the plane, and lifted
-  Mulzer–Stein (2014, `arXiv:1306.3452`) bounds by a uniform `+2` everywhere, narrowing `N(2, 3, 1)`
-  against Soberón–Strausz (2012) to `{12, 13}` (compare also García-Colín–Raggi–Roldán-Pensado 2017,
-  `arXiv:1606.01559`, for upper bounds `kt + o(t)`). For fixed `(d, k)` as `t → ∞`, the non-explicit
-  asymptotic lower bound `N(d, k, t) ≥ kt + c_{d,k} t^{1/2 - 1/(2d)}` of Lopez and Soberón
-  (`arXiv:2609.24775v1`, September 2026, Theorem 10) surpasses linear-in-`t` bounds (including ours);
-  our result improves all prior explicit / all-`(d, k, t)` / small-to-moderate-`t` / growing-`(d, k)`
-  lower bounds.
+  `Finset (Fin dim → ℝ)`, matching the standard definition of `N(d, k, t)`; strict affine general
+  position is not formalized in Lean here. Separately, the pinned companion exact-integer script
+  (`tomato414941/truth-mines` commit `57e102a`, `experiments/tolerant-tverberg/verify_tolerant_tverberg.py`)
+  exhaustively checks an 11-point strict-general-position planar witness for `(2, 3, 1)` (all 165
+  triples non-collinear and all 28,501 unordered 3-partitions ruled out) and checks strict 3D
+  general position of a 13-point integer witness for `(3, 3, 1)` (all 715 quadruples non-coplanar)
+  together with 20 sample lifted 3D Farkas certificates (not an exhaustive 3D partition check).
+- *Literature positioning*: This explicit bound strictly improves the three named explicit lower
+  bounds across their proved ranges — Bereg–Haghpanah (2020, `arXiv:2002.09660`) for every
+  `k ≥ 3, t ≥ 1` in `d = 2`, Soberón (2015, `arXiv:1204.1202`) for every `d ≥ 2, k ≥ 3, t ≥ 1`,
+  and lifted Mulzer–Stein (2014, `arXiv:1306.3452`) by a uniform `+2` for every
+  `d ≥ 2, k ≥ 3, t ≥ 1` — narrowing `N(2, 3, 1)` against Soberón–Strausz (2012) to `{12, 13}`
+  (compare also García-Colín–Raggi–Roldán-Pensado 2017, `arXiv:1606.01559`, for upper bounds
+  `kt + o(t)`). For fixed `(d, k)` as `t → ∞`, the non-explicit asymptotic lower bound
+  `N(d, k, t) ≥ kt + c_{d,k} t^{1/2 - 1/(2d)}` of Lopez and Soberón (`arXiv:2609.24775v1`,
+  September 2026, Theorem 10) has an unbounded sublinear-in-`t` excess over the common leading
+  term `kt` and therefore eventually exceeds our bound `kt + (k(d + 1) - (d - 2))`.
 -/
 
 set_option autoImplicit false

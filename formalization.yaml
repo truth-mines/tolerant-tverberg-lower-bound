@@ -13,16 +13,21 @@ project:
     with zero brute-force enumeration over colorings: planar cases (k, t) != (3, 1) distribute
     k(t + 3) - 1 points across 2t + 3 integer parabola vertices and apply odd-cycle adjacency
     pigeonhole with quadratic-chord Farkas certificates; the exceptional corner (2, 3, 1) uses a
-    doubled regular pentagon plus origin reduced by Z_5 symmetry to a single exact chord-triple
+    doubled regular pentagon plus origin in which every 3-coloring admits a single-point deletion
+    handled either by an empty surviving class, by a supporting vertex or supporting edge face
+    (including within aligned-chord branches), or by a chord-triple configuration where Z_5 cyclic
+    symmetry lets all branches requiring a chord-triple certificate reuse one canonical exact
     Farkas certificate; a perturbation stability lemma lifts any Farkas-blocked multiset to a
     genuine Finset of distinct points; and hyperplane-and-apex lifting proves the induction step
     for all d >= 2. Literature positioning: for fixed (d, k) as t -> infinity, the non-explicit
     asymptotic lower bound N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)} of Lopez and Soberón
-    (arXiv:2609.24775v1, September 2026, Theorem 10) surpasses linear-in-t bounds (including
-    ours); our explicit formula strictly improves the three named explicit lower bounds across
-    their proved ranges, namely Bereg and Haghpanah (2020; arXiv:2002.09660) for every k >= 3,
-    t >= 1 in d = 2, Soberón (2015; arXiv:1204.1202) for every d >= 2, k >= 3, t >= 1, and lifted
-    Mulzer and Stein (2014; arXiv:1306.3452) by a uniform +2 for every d >= 2, k >= 3, t >= 1.
+    (arXiv:2609.24775v1, September 2026, Theorem 10) has an unbounded sublinear-in-t excess over
+    the common leading term kt and therefore eventually exceeds our bound kt + (k(d + 1) - (d - 2))
+    (whose excess over kt is constant for fixed d, k); our explicit formula strictly improves the
+    three named explicit lower bounds across their proved ranges, namely Bereg and Haghpanah
+    (2020; arXiv:2002.09660) for every k >= 3, t >= 1 in d = 2, Soberón (2015; arXiv:1204.1202)
+    for every d >= 2, k >= 3, t >= 1, and lifted Mulzer and Stein (2014; arXiv:1306.3452) by a
+    uniform +2 for every d >= 2, k >= 3, t >= 1.
     Our dated prior-art searches found no earlier publication establishing this formula or
     N(2, 3, 1) >= 12 / N(3, 3, 1) >= 14, without ruling out unsearched literature or stronger
     bounds in narrower parameter regimes.
@@ -172,11 +177,13 @@ sources:
     note: >-
       Important asymptotic comparison: Theorem 10 proves N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)}
       for all d, k >= 2 and all positive integers t with an unexplicit constant c_{d,k} > 0. For
-      fixed (d, k) and sufficiently large t, that super-linear-in-t excess surpasses any
-      linear-in-t lower bound (including ours, whose excess over kt is k(d + 1) - (d - 2)). By
-      contrast, our bound is completely explicit across all (d, k, t) with d >= 2, k >= 3, t >= 1
-      and strictly improves Bereg-Haghpanah (2020) in d = 2 (k >= 3, t >= 1), Soberón (2015), and
-      lifted Mulzer-Stein (2014) across all d >= 2, k >= 3, t >= 1.
+      fixed (d, k), the exponent 1/2 - 1/(2d) lies strictly between 0 and 1, so the excess over
+      the common leading term kt grows unboundedly at a sublinear rate in t and eventually exceeds
+      any bound of the form kt + C(d, k) (including ours, whose excess over kt is the fixed
+      constant k(d + 1) - (d - 2)). By contrast, our bound is completely explicit across all
+      (d, k, t) with d >= 2, k >= 3, t >= 1 and strictly improves Bereg-Haghpanah (2020) in d = 2
+      (k >= 3, t >= 1), Soberón (2015), and lifted Mulzer-Stein (2014) across all d >= 2, k >= 3,
+      t >= 1.
 status:
   scope: >-
     Complete sorry-free Lean 4 (v4.35.0) formalization of the planar and universal tolerant
