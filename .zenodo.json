@@ -1,0 +1,84 @@
+{
+  "title": "Universal Lower Bound for Tolerant Tverberg Numbers (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization proving the explicit universal lower bound N(d, k, t) >= k(t + d + 1) - (d - 2) for tolerant Tverberg numbers across all d >= 2, k >= 3, and t >= 1, with planar base N(2, k, t) >= k(t + 3) and concrete flagship bounds N(2, 3, 1) >= 12, N(3, 3, 1) >= 14, N(2, 4, 1) >= 16, and N(2, 3, 2) >= 15. Every proof is purely conceptual (zero brute-force coloring enumeration), combining parabola-cluster Farkas face-killing, Z_5-symmetric regular pentagon separation, perturbation stability to genuine Finset witnesses, and hyperplane-and-apex dimension lifting. Explicitly compares against Soberón-Strausz (2012), Mulzer-Stein (2014; arXiv:1306.3452), Soberón (2015; arXiv:1204.1202), García-Colín-Raggi-Roldán-Pensado (2017; arXiv:1606.01559), Bereg-Haghpanah (2020; arXiv:2002.09660), and Lopez-Soberón (arXiv:2609.24775v1, Sept 2026), noting that Lopez-Soberón's non-explicit asymptotic lower bound kt + c_{d,k} t^{1/2 - 1/(2d)} surpasses linear-in-t bounds for fixed (d, k) as t -> infinity while our bound improves all prior explicit, all-(d, k, t), small-to-moderate-t, and growing-(d, k) lower bounds. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Tverberg theorem",
+    "tolerant Tverberg",
+    "discrete geometry",
+    "convex geometry",
+    "Farkas lemma",
+    "hyperplane lifting"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.dam.2020.02.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2002.09660",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00493-014-2969-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1204.1202",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00454-011-9379-z",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1142/S0218195914600073",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1306.3452",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00454-017-9875-x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1606.01559",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/S0963548317000591",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.37236/6516",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2609.24775",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Universal Lower Bound for Tolerant Tverberg Numbers"
+  description: >-
+    Standalone Lean 4.35.0 formalization establishing the universal explicit lower bound
+    N(d, k, t) >= k(t + d + 1) - (d - 2) for tolerant Tverberg numbers across all dimensions
+    d >= 2, part counts k >= 3, and tolerances t >= 1, built from the planar base
+    N(2, k, t) >= k(t + 3) and inductive hyperplane-and-apex lifting (+(k - 1) per dimension).
+    In particular, the formalization certifies concrete flagship lower bounds N(2, 3, 1) >= 12
+    (narrowing N(2, 3, 1) against Soberón and Strausz's upper bound 13 to {12, 13}),
+    N(3, 3, 1) >= 14, N(2, 4, 1) >= 16, and N(2, 3, 2) >= 15. Every proof is purely conceptual
+    with zero brute-force enumeration over colorings: planar cases (k, t) != (3, 1) distribute
+    k(t + 3) - 1 points across 2t + 3 integer parabola vertices and apply odd-cycle adjacency
+    pigeonhole with quadratic-chord Farkas certificates; the exceptional corner (2, 3, 1) uses a
+    doubled regular pentagon plus origin reduced by Z_5 symmetry to a single exact chord-triple
+    Farkas certificate; a perturbation stability lemma lifts any Farkas-blocked multiset to a
+    genuine Finset of distinct points; and hyperplane-and-apex lifting proves the induction step
+    for all d >= 2. Literature positioning: for fixed (d, k) as t -> infinity, the non-explicit
+    asymptotic lower bound N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)} of Lopez and Soberón
+    (arXiv:2609.24775v1, September 2026, Theorem 10) surpasses linear-in-t bounds (including
+    ours); our bound strictly improves all prior explicit, all-(d, k, t), small-to-moderate-t, and
+    growing-(d, k) lower bounds, superseding Bereg and Haghpanah (2020; arXiv:2002.09660) for
+    every k >= 3, t >= 1 in the plane, Soberón (2015; arXiv:1204.1202) for every d >= 2, k >= 3,
+    t >= 1, and lifted Mulzer and Stein (2014; arXiv:1306.3452) bounds by a uniform +2 everywhere.
+    Scope boundaries: tolerantTverbergThreshold is an ENat infimum whose finiteness upper bound
+    (Soberón and Strausz 2012) is not formalized in Lean, so Challenge.lean and comparator.json
+    export explicit finite distinct-point counterexample theorems
+    (exists_no_tolerant_tverberg_partition, exists_no_planar_tolerant_tverberg_partition) and the
+    direct Nat threshold implication (tolerant_tverberg_threshold_lower_bound) alongside the ENat
+    threshold bounds to guarantee non-vacuity. Lean formalizes finite sets of distinct points
+    Finset (Fin dim -> R) matching the standard definition of N(d, k, t); strict general-position
+    witnesses (perturbation-stable via strict Farkas certificates) live in a separate companion
+    exact-integer experiment and are not formalized in Lean here. All proofs in Solution.lean and
+    TolerantTverberg/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero
+    native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+    - math.MG
+    - cs.CG
+  msc2020:
+    - 52A35
+    - 52C10
+    - 52C35
+    - 52A20
+sources:
+  - title: >-
+      Universal Explicit Lower Bound N(d, k, t) >= k(t + d + 1) - (d - 2) for Tolerant Tverberg
+      Numbers via Farkas Face-Killing and Hyperplane Lifting
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization proving the planar base N(2, k, t) >= k(t + 3) via
+      parabola cluster face-killing ((k, t) != (3, 1)) and regular-pentagon Z_5 symmetry ((3, 1)),
+      perturbation stability from Farkas-blocked multisets to genuine Finset witnesses, and
+      hyperplane-and-apex dimension lifting for all d >= 2, k >= 3, t >= 1.
+  - title: "New lower bounds for Tverberg partitions with tolerance in the plane"
+    type: paper
+    id: "doi:10.1016/j.dam.2020.02.007"
+    location: "Discrete Applied Mathematics 283 (2020), 596-603; arXiv:2002.09660"
+    authors:
+      - Sergey Bereg
+      - Mohammadreza Haghpanah
+    relationship: background
+    note: >-
+      Proved the exact value N(2, 2, 2) = 10 and the planar lower bound
+      N(2, k, t) >= k(t + 2) + min(t, floor(k / 2)), yielding N(2, 3, 1) >= 10, N(2, 4, 1) >= 13,
+      and N(2, 3, 2) >= 13. Our planar bound N(2, k, t) >= k(t + 3) strictly improves this for
+      every k >= 3 and t >= 1 (verified arithmetically in
+      TolerantTverberg.planar_bound_strictly_improves_bereg_haghpanah).
+  - title: "Equal coefficients and tolerance in coloured Tverberg partitions"
+    type: paper
+    id: "doi:10.1007/s00493-014-2969-7"
+    location: "Combinatorica 35(2) (2015), 235-252; arXiv:1204.1202"
+    authors:
+      - Pablo Soberón
+    relationship: background
+    note: >-
+      Established the general lower bound N(d, k, t) >= k(t + floor(d / 2) + 1) (cited across
+      Mulzer-Stein 2014, García-Colín et al. 2017, and Bereg-Haghpanah 2020). Our bound
+      k(t + d + 1) - (d - 2) strictly improves this for all d >= 2, k >= 3, t >= 1 (verified
+      arithmetically in TolerantTverberg.universal_bound_strictly_improves_soberon).
+  - title: "A Generalisation of Tverberg's Theorem"
+    type: paper
+    id: "doi:10.1007/s00454-011-9379-z"
+    location: "Discrete & Computational Geometry 47(3) (2012), 455-460"
+    authors:
+      - Pablo Soberón
+      - Ricardo Strausz
+    relationship: background
+    note: >-
+      Introduced tolerant Tverberg partitions and proved the general upper bound
+      N(d, k, t) <= (k - 1)(t + 1)(d + 1) + 1 (not formalized in Lean here), giving
+      N(2, 3, 1) <= 13, N(3, 3, 1) <= 17, N(2, 4, 1) <= 19, and N(2, 3, 2) <= 19. Combined with
+      our Lean-verified N(2, 3, 1) >= 12, this narrows N(2, 3, 1) to {12, 13}.
+  - title: "Algorithms for Tolerant Tverberg Partitions"
+    type: paper
+    id: "doi:10.1142/S0218195914600073"
+    location: >-
+      International Journal of Computational Geometry & Applications 24(4) (2014), 261-273;
+      arXiv:1306.3452
+    authors:
+      - Wolfgang Mulzer
+      - Yannik Stein
+    relationship: background
+    note: >-
+      Determined the exact one-dimensional tolerant Tverberg number N(1, k, t) = k(t + 2) - 1 for
+      all k >= 2, t >= 1. Lifting this 1D value by +(k - 1) per dimension gives
+      k(t + d + 1) - d, which our bound uniformly exceeds by +2 for every d >= 2, k >= 3, t >= 1
+      (verified arithmetically in TolerantTverberg.universal_bound_strictly_improves_mulzer_stein_lifted).
+  - title: "A Note on the Tolerant Tverberg Theorem"
+    type: paper
+    id: "doi:10.1007/s00454-017-9875-x"
+    location: "Discrete & Computational Geometry 58(3) (2017), 746-754; arXiv:1606.01559"
+    authors:
+      - Natalia García-Colín
+      - Miguel Raggi
+      - Edgardo Roldán-Pensado
+    relationship: background
+    note: >-
+      Proved the asymptotic upper bound N(d, k, t) = kt + o(t) for fixed d, k as t -> infinity.
+  - title: "Robust Tverberg and Colourful Carathéodory Results via Random Choice"
+    type: paper
+    id: "doi:10.1017/S0963548317000591"
+    location: "Combinatorics, Probability and Computing 27(3) (2018), 427-440, Theorem 1.4"
+    authors:
+      - Pablo Soberón
+    relationship: background
+    note: >-
+      Sharpened the fixed-(d, k) asymptotic upper bound to N(d, k, t) = kt + O_tilde(sqrt(t)).
+  - title: "On Reay's Relaxed Tverberg Conjecture and Generalizations of Conway's Thrackle Conjecture"
+    type: paper
+    id: "doi:10.37236/6516"
+    location: "Electronic Journal of Combinatorics 25(3) (2018), #P3.16, Theorem 2"
+    authors:
+      - Megumi Asada
+      - Ryan Chen
+      - Florian Frick
+      - Frederick Huang
+      - Maxwell Polevy
+      - David Stoner
+      - Ling Hei Tsang
+      - Zoe Wellner
+    relationship: background
+    note: >-
+      Used the hyperplane-and-apex dimension-lifting construction (citing de Longueville's earlier
+      dimension induction for ordinary Tverberg partitions) in the Reay partition setting. Our
+      HyperplaneLifting.lean formalizes the analogous convex-shadow lifting step
+      N(d + 1, k, t) >= N(d, k, t) + k - 1 for tolerant Tverberg partitions.
+  - title: "Discrepancy theory, Tverberg's theorem, and regression depth"
+    type: paper
+    id: "https://arxiv.org/abs/2609.24775"
+    location: "arXiv:2609.24775v1 (September 2026), Theorem 10"
+    authors:
+      - Aleksey Lopez
+      - Pablo Soberón
+    relationship: background
+    note: >-
+      Important asymptotic comparison: Theorem 10 proves N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)}
+      for all d, k >= 2 and all positive integers t with an unexplicit constant c_{d,k} > 0. For
+      fixed (d, k) and sufficiently large t, that super-linear-in-t excess surpasses any
+      linear-in-t lower bound (including ours, whose excess over kt is k(d + 1) - (d - 2)). By
+      contrast, our bound is completely explicit across all (d, k, t) with d >= 2, k >= 3, t >= 1
+      and strictly improves all prior explicit, small-to-moderate-t, and growing-(d, k) lower bounds.
+status:
+  scope: >-
+    Complete sorry-free Lean 4 (v4.35.0) formalization of the planar and universal tolerant
+    Tverberg lower bounds and flagship concrete instances, using only standard Lean axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Lean 4 (v4.35.0) formalization, axiom checks, and Palomar Comparator audits conducted
+        under human supervision.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's convexHull, Finset, and
+    ENat. Four formalization details and scope boundaries deserve explicit disclosure:
+    (1) Non-vacuity of the ENat threshold: tolerantTverbergThreshold is defined as an ENat sInf
+    over all cardBound : Nat forcing HasTolerantTverbergPartition. Because Soberón and Strausz's
+    (2012) general upper bound N(d, k, t) <= (k - 1)(t + 1)(d + 1) + 1 is not formalized in Lean
+    here, tolerantTverbergThreshold_ge alone would not rule out the infimum being top. Exporting
+    exists_no_tolerant_tverberg_partition, exists_no_planar_tolerant_tverberg_partition, and
+    tolerant_tverberg_threshold_lower_bound directly in Challenge.lean and comparator.json
+    certifies explicit finite distinct-point counterexamples and direct Nat threshold bounds
+    without relying on finiteness of the ENat infimum.
+    (2) Distinct point sets vs. strict general position: HasTolerantTverbergPartition quantifies
+    over finite sets of distinct points pts : Finset (Fin dim -> R), matching the standard
+    definition of N(d, k, t) across the tolerant Tverberg literature. The Lean proof achieves
+    distinctness via a single-axis perturbation of Farkas-blocked multisets (FarkasSeparation.lean)
+    and embeds lifted bases in a hyperplane with collinear apex points (HyperplaneLifting.lean), so
+    strict affine general position is NOT formalized in Lean here. Strict general-position integer
+    witnesses (perturbation-stable because every strict Farkas separation defines an open condition)
+    are verified in a separate companion exact-integer script.
+    (3) Coloring representation: a parts-partition of pts is encoded by a coloring
+    color : (Fin dim -> R) -> Fin parts whose fibers partition pts into parts disjoint (possibly
+    empty) classes. Allowing empty classes only makes HasTolerantTverbergPartition easier to
+    satisfy (though any empty surviving class has convexHull R empty = empty), so ruling out all
+    colorings is strictly equivalent to ruling out all k-partitions of pts.
+    (4) Truncating Nat subtraction: under the theorem hypotheses 2 <= dim, 3 <= parts, and
+    1 <= tol, both dim - 2 >= 0 and dim - 1 >= 1, and parts * (tol + dim + 1) >= 3 * (dim + 2) >
+    dim - 1, so no Nat subtraction in any headline statement ever truncates.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated prior-art search, citation checks, and repository hygiene audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification applies only to the
+    formal Lean proofs: Lean 4.35.0 checks all modules in TolerantTverberg/ and Solution.lean, and
+    Palomar Comparator checks the nine theorem declarations listed in comparator.json against
+    Challenge.lean under the permitted standard axioms. Automated prior-art checks on 2026-12-02
+    across eight public venues (upstream PRs/issues, GitHub issues, GitHub repositories, GitHub
+    code, Palomar Registry, lefttosolve, arXiv, and OpenAlex) and a live Palomar Registry check on
+    2026-12-07 identified Soberón-Strausz (2012), Mulzer-Stein (2014), Soberón (2015, 2018),
+    García-Colín-Raggi-Roldán-Pensado (2017), Asada et al. (2018), Bereg-Haghpanah (2020), and
+    Lopez-Soberón (arXiv:2609.24775v1, September 2026), with no prior publication, preprint, or
+    formalization found establishing the explicit universal lower bound k(t + d + 1) - (d - 2) or
+    N(2, 3, 1) >= 12 / N(3, 3, 1) >= 14. Coverage limits apply outside the searched venues.
+alignment:
+  namespace: TolerantTverberg
+  statements:
+    - source: "Planar counterexample witness of size k(t + 3) - 1 for all k >= 3, t >= 1"
+      lean: "TolerantTverberg.exists_no_planar_tolerant_tverberg_partition"
+      module: Challenge
+      status: proved
+      note: >-
+        Combines the parabola cluster witness for (k, t) != (3, 1) with the 11-point regular
+        pentagon plus origin witness for (3, 1).
+    - source: "Universal counterexample witness of size k(t + d + 1) - (d - 1) for all d >= 2, k >= 3, t >= 1"
+      lean: "TolerantTverberg.exists_no_tolerant_tverberg_partition"
+      module: Challenge
+      status: proved
+      note: >-
+        Inducts over dim - 2 hyperplane-and-apex lifts from the planar base witness to produce an
+        explicit finite distinct-point Finset witness in R^dim.
+    - source: "Direct Nat threshold lower bound k(t + d + 1) - (d - 2) <= targetCard for all d >= 2, k >= 3, t >= 1"
+      lean: "TolerantTverberg.tolerant_tverberg_threshold_lower_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Non-ENat threshold implication showing any finite cardinality forcing tol-tolerant
+        parts-part Tverberg partitions in R^dim is at least k(t + d + 1) - (d - 2).
+    - source: "Universal ENat threshold lower bound N(d, k, t) >= k(t + d + 1) - (d - 2)"
+      lean: "TolerantTverberg.tolerantTverbergThreshold_ge"
+      module: Challenge
+      status: proved
+      note: >-
+        Universal ENat threshold lower bound across all d >= 2, k >= 3, t >= 1.
+    - source: "Planar ENat threshold lower bound N(2, k, t) >= k(t + 3)"
+      lean: "TolerantTverberg.planar_tolerantTverbergThreshold_ge"
+      module: Challenge
+      status: proved
+      note: >-
+        Planar base specialization of tolerantTverbergThreshold_ge for all k >= 3, t >= 1.
+    - source: "Flagship planar bound N(2, 3, 1) >= 12"
+      lean: "TolerantTverberg.planar_triple_unit_tolerance_lower_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Concrete instance narrowing N(2, 3, 1) against Soberón-Strausz's 13 to {12, 13}.
+    - source: "Flagship spatial bound N(3, 3, 1) >= 14"
+      lean: "TolerantTverberg.spatial_triple_unit_tolerance_lower_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Concrete 3D instance obtained by one hyperplane-and-apex lift of the (2, 3, 1) witness.
+    - source: "Flagship planar 4-part bound N(2, 4, 1) >= 16"
+      lean: "TolerantTverberg.planar_quadruple_unit_tolerance_lower_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Concrete 4-part planar instance from the parabola cluster construction.
+    - source: "Flagship planar double-tolerance bound N(2, 3, 2) >= 15"
+      lean: "TolerantTverberg.planar_triple_double_tolerance_lower_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Concrete t = 2 planar instance from the parabola cluster construction.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

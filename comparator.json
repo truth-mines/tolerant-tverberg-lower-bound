@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TolerantTverberg.exists_no_planar_tolerant_tverberg_partition",
+    "TolerantTverberg.exists_no_tolerant_tverberg_partition",
+    "TolerantTverberg.tolerant_tverberg_threshold_lower_bound",
+    "TolerantTverberg.tolerantTverbergThreshold_ge",
+    "TolerantTverberg.planar_tolerantTverbergThreshold_ge",
+    "TolerantTverberg.planar_triple_unit_tolerance_lower_bound",
+    "TolerantTverberg.spatial_triple_unit_tolerance_lower_bound",
+    "TolerantTverberg.planar_quadruple_unit_tolerance_lower_bound",
+    "TolerantTverberg.planar_triple_double_tolerance_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
