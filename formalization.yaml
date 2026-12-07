@@ -19,19 +19,27 @@ project:
     for all d >= 2. Literature positioning: for fixed (d, k) as t -> infinity, the non-explicit
     asymptotic lower bound N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)} of Lopez and Soberón
     (arXiv:2609.24775v1, September 2026, Theorem 10) surpasses linear-in-t bounds (including
-    ours); our bound strictly improves all prior explicit, all-(d, k, t), small-to-moderate-t, and
-    growing-(d, k) lower bounds, superseding Bereg and Haghpanah (2020; arXiv:2002.09660) for
-    every k >= 3, t >= 1 in the plane, Soberón (2015; arXiv:1204.1202) for every d >= 2, k >= 3,
-    t >= 1, and lifted Mulzer and Stein (2014; arXiv:1306.3452) bounds by a uniform +2 everywhere.
+    ours); our explicit formula strictly improves the three named explicit lower bounds across
+    their proved ranges, namely Bereg and Haghpanah (2020; arXiv:2002.09660) for every k >= 3,
+    t >= 1 in d = 2, Soberón (2015; arXiv:1204.1202) for every d >= 2, k >= 3, t >= 1, and lifted
+    Mulzer and Stein (2014; arXiv:1306.3452) by a uniform +2 for every d >= 2, k >= 3, t >= 1.
+    Our dated prior-art searches found no earlier publication establishing this formula or
+    N(2, 3, 1) >= 12 / N(3, 3, 1) >= 14, without ruling out unsearched literature or stronger
+    bounds in narrower parameter regimes.
     Scope boundaries: tolerantTverbergThreshold is an ENat infimum whose finiteness upper bound
     (Soberón and Strausz 2012) is not formalized in Lean, so Challenge.lean and comparator.json
     export explicit finite distinct-point counterexample theorems
     (exists_no_tolerant_tverberg_partition, exists_no_planar_tolerant_tverberg_partition) and the
     direct Nat threshold implication (tolerant_tverberg_threshold_lower_bound) alongside the ENat
     threshold bounds to guarantee non-vacuity. Lean formalizes finite sets of distinct points
-    Finset (Fin dim -> R) matching the standard definition of N(d, k, t); strict general-position
-    witnesses (perturbation-stable via strict Farkas certificates) live in a separate companion
-    exact-integer experiment and are not formalized in Lean here. All proofs in Solution.lean and
+    Finset (Fin dim -> R) matching the standard definition of N(d, k, t); strict affine general
+    position is not formalized in Lean here. Separately, the companion exact-integer script at
+    https://github.com/tomato414941/truth-mines/blob/57e102a2de144985e319f70228de7b0620ed47d6/experiments/tolerant-tverberg/verify_tolerant_tverberg.py
+    exhaustively checks an 11-point strict-general-position planar witness for (2, 3, 1) (all
+    165 triples non-collinear and all 28,501 unordered 3-partitions ruled out) and checks strict
+    3D general position of a 13-point integer witness for (3, 3, 1) (all 715 quadruples
+    non-coplanar) together with 20 sample lifted 3D Farkas certificates (not an exhaustive 3D
+    partition check). All proofs in Solution.lean and
     TolerantTverberg/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero
     native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
   authors:
@@ -167,7 +175,8 @@ sources:
       fixed (d, k) and sufficiently large t, that super-linear-in-t excess surpasses any
       linear-in-t lower bound (including ours, whose excess over kt is k(d + 1) - (d - 2)). By
       contrast, our bound is completely explicit across all (d, k, t) with d >= 2, k >= 3, t >= 1
-      and strictly improves all prior explicit, small-to-moderate-t, and growing-(d, k) lower bounds.
+      and strictly improves Bereg-Haghpanah (2020) in d = 2 (k >= 3, t >= 1), Soberón (2015), and
+      lifted Mulzer-Stein (2014) across all d >= 2, k >= 3, t >= 1.
 status:
   scope: >-
     Complete sorry-free Lean 4 (v4.35.0) formalization of the planar and universal tolerant
@@ -182,8 +191,23 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        Lean 4 (v4.35.0) formalization, axiom checks, and Palomar Comparator audits conducted
-        under human supervision.
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed across
+        all stages: (1) mathematical proof development (parabola cluster face-killing, Z_5
+        regular-pentagon Farkas certificate, perturbation stability lemma, and hyperplane-and-apex
+        lifting), Lean 4.35.0 formalization of TolerantTverberg/ and Solution.lean, and the
+        companion Python verifier at commit 57e102a2de144985e319f70228de7b0620ed47d6 (2026-12-02;
+        the specific LLM model identifier used during that initial commit was not logged in
+        repository metadata); and (2) Antigravity agent sessions (Claude Opus 5.5) carrying out
+        standalone Palomar Comparator packaging, non-vacuity guard additions, dated prior-art and
+        Lopez-Soberón (arXiv:2609.24775v1) positioning review, and submission metadata revisions on
+        2026-12-07.
+  notes: >-
+    Agentic LLM workflows (including recorded Claude Opus 5.5 sessions for 2026-12-07 standalone
+    packaging, auditing, and metadata revision, and an unlogged LLM session for the 2026-12-02
+    initial proof development and Lean 4.35.0 formalization commit) materially contributed under
+    human supervision by Toru Tanaka. Lean's kernel (v4.35.0) and Palomar Comparator mechanically
+    verify only the formal Lean proofs against Challenge.lean; external prior-art searches,
+    companion Python checks, and editorial audits are not verified by Lean's kernel.
 fidelity:
   divergences: >-
     All definitions in Challenge.lean are stated directly over Mathlib's convexHull, Finset, and
@@ -201,9 +225,14 @@ fidelity:
     definition of N(d, k, t) across the tolerant Tverberg literature. The Lean proof achieves
     distinctness via a single-axis perturbation of Farkas-blocked multisets (FarkasSeparation.lean)
     and embeds lifted bases in a hyperplane with collinear apex points (HyperplaneLifting.lean), so
-    strict affine general position is NOT formalized in Lean here. Strict general-position integer
-    witnesses (perturbation-stable because every strict Farkas separation defines an open condition)
-    are verified in a separate companion exact-integer script.
+    strict affine general position is NOT formalized in Lean here. Separately, the companion
+    exact-integer script pinned at
+    https://github.com/tomato414941/truth-mines/blob/57e102a2de144985e319f70228de7b0620ed47d6/experiments/tolerant-tverberg/verify_tolerant_tverberg.py
+    exhaustively checks an 11-point strict-general-position integer witness for (2, 3, 1) (all
+    165 triples non-collinear and all 28,501 unordered 3-partitions ruled out by exact integer
+    and Farkas checks) and checks strict 3D general position of a 13-point integer witness for
+    (3, 3, 1) (all 715 quadruples non-coplanar) plus 20 sample lifted 3D Farkas certificates (not
+    an exhaustive check of all 3D partitions).
     (3) Coloring representation: a parts-partition of pts is encoded by a coloring
     color : (Fin dim -> R) -> Fin parts whose fibers partition pts into parts disjoint (possibly
     empty) classes. Allowing empty classes only makes HasTolerantTverbergPartition easier to
